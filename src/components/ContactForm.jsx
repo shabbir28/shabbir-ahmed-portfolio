@@ -104,13 +104,12 @@ export default function ContactForm({ open, onClose }) {
               </p>
             )}
             <div className="sheet-actions">
-              <button type="submit" className="pill" disabled={sending}>
+              <button type="submit" className="pill" disabled={sending} aria-live="polite">
                 {sending ? 'Sending…' : status === 'error' ? 'Try again' : 'Send message'}
                 {!sending && <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
                   <path d="m21 3-7 18-4-7-7-4 18-7ZM10 14 21 3" />
                 </svg>}
               </button>
-              <span role="status">{sending ? 'Sending your message…' : 'Powered by Web3Forms'}</span>
             </div>
           </form>
         )}
