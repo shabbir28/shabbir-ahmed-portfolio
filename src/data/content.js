@@ -44,7 +44,7 @@ export const projects = [
     name: 'Project Sync',
     text: 'A project management platform for small teams and startups. Projects, tasks, bugs and invitations are tracked in real time on a single board.',
     tools: 'React, Node.js, Express',
-    links: [{ label: 'Open the site', url: 'https://project-sync-one.vercel.app/' }, { label: 'See the code', url: 'https://github.com/shabbir28/project-sync' }],
+    links: [{ label: 'Open the site', url: 'https://project-sync-one.vercel.app/' }],
     colour: 'linear-gradient(150deg,#9a7bff,#4a1fe0)', light: '#5b21ff', picture: 'images/project-sync.webp',
   },
   {
@@ -65,7 +65,7 @@ export const projects = [
     name: 'CRM',
     text: 'A CRM that manages leads, vendors, campaigns and data uploads in one place. Each upload is checked against existing records, and only new entries are added.',
     tools: 'React, Node.js, Express, PostgreSQL',
-    links: [{ label: 'Open the site', url: 'https://crm.balitech.tech/' }, { label: 'See the code', url: 'https://github.com/shabbir28/Balitech-crm' }],
+    links: [{ label: 'Open the site', url: 'https://crm.balitech.tech/' }],
     colour: 'linear-gradient(150deg,#ff8a45,#c23c06)', light: '#d9480f', picture: 'images/crm.webp',
   },
   {
@@ -104,10 +104,10 @@ export const services = [
 /* The newest comes first. Each one has a text or a list of points; place and tools are optional. */
 export const experience = [
   {
-    title: 'Full stack developer and team lead',
+    title: 'Full-Stack Developer & Team Lead',
     company: 'BaliTech Pvt. Ltd.',
     time: '2026 to present',
-    text: 'As a Full-Stack Developer and Team Lead at BaliTech, I bring over a year of industry experience building scalable, high-performance web applications. I lead development projects, mentor developers, and guide technical decisions while remaining actively involved in frontend development, backend architecture, database design, and cloud deployment.',
+    text: 'I joined BaliTech as a Full-Stack Developer and was promoted to Team Lead. I now mentor developers and guide technical decisions while continuing to build CRM features, design APIs and manage cloud deployments.',
     tools: ['React.js', 'Node.js', 'Express.js', 'PostgreSQL'],
   },
   {

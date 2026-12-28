@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { sendMessage, validate } from '../contact.js';
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { isSending, sendMessage, submissionStatus, validate } from '../contact.js';
 import { contact, person } from '../data/content.js';
 import { holdPage } from '../motion/engine.js';
 
@@ -21,8 +21,8 @@ export default function ContactForm({ open, onClose }) {
   const box = useRef(null), form = useRef(null), done = useRef(null);
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle');
-  const sending = status === 'sending';
+  const [status, dispatch] = useReducer(submissionStatus, 'idle');
+  const sending = isSending(status);
   const sent = status === 'sent';
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function ContactForm({ open, onClose }) {
     const next = { ...values, [name]: value };
     setValues(next);
     if (errors[name]) setErrors({ ...errors, [name]: validate(next)[name] });
-    if (status === 'error') setStatus('idle');
+    dispatch('edit');
   };
 
   const submit = async e => {
@@ -57,19 +57,19 @@ export default function ContactForm({ open, onClose }) {
       form.current.elements.namedItem(first).focus();
       return;
     }
-    setStatus('sending');
+    dispatch('submit');
     try {
       await sendMessage(values);
       setValues(empty);
-      setStatus('sent');
+      dispatch('success');
     } catch {
-      setStatus('error');
+      dispatch('failure');
     }
   };
 
   // Closing an unfinished message keeps the draft, including after a failed request.
   const closed = () => {
-    if (sent) setStatus('idle');
+    dispatch('close');
     setErrors({});
     onClose();
   };

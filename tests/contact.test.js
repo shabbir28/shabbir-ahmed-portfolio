@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { sendMessage, validate } from '../src/contact.js';
+import { isSending, sendMessage, submissionStatus, validate } from '../src/contact.js';
 
 const draft = { name: ' Test Visitor ', email: 'visitor+demo@example.com', message: ' Hello!\nHow can we work together? ' };
 
@@ -40,4 +40,26 @@ test('an unsuccessful or unconfirmed submission never counts as sent', async t =
   });
   while (responses.length) await assert.rejects(sendMessage(draft));
   await assert.rejects(sendMessage(draft), /Offline/);
+});
+
+test('only the dialog that submitted a message shows its confirmation', () => {
+  const pending = submissionStatus('idle', 'submit');
+  assert.equal(submissionStatus(pending, 'success'), 'sent');
+  assert.equal(submissionStatus('sent', 'close'), 'idle');
+
+  const dismissed = submissionStatus(pending, 'close');
+  assert.equal(submissionStatus(dismissed, 'success'), 'idle');
+  // Reopening does not reset a pending request or enable another click.
+  assert.ok(isSending(dismissed));
+  const dismissedAgain = submissionStatus(dismissed, 'close');
+  assert.ok(isSending(dismissedAgain));
+  assert.equal(submissionStatus(dismissedAgain, 'success'), 'idle');
+});
+
+test('late failures still allow editing and retrying the draft', () => {
+  const failed = ['submit', 'close', 'failure'].reduce(submissionStatus, 'idle');
+  assert.equal(failed, 'error');
+  assert.equal(isSending(failed), false);
+  assert.equal(submissionStatus(failed, 'edit'), 'idle');
+  assert.equal(['submit', 'success'].reduce(submissionStatus, failed), 'sent');
 });

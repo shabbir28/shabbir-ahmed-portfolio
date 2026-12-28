@@ -12,6 +12,21 @@ export function validate({ name, email, message }) {
   return errors;
 }
 
+// A dismissed request can still finish. Keep it in flight to prevent a duplicate
+// submission, but only show confirmation in the dialog that started the request.
+export const isSending = status => status === 'sending' || status === 'sending-closed';
+
+export function submissionStatus(status, event) {
+  switch (event) {
+    case 'submit': return 'sending';
+    case 'close': return isSending(status) ? 'sending-closed' : 'idle';
+    case 'success': return status === 'sending' ? 'sent' : 'idle';
+    case 'failure': return 'error';
+    case 'edit': return status === 'error' ? 'idle' : status;
+    default: return status;
+  }
+}
+
 export async function sendMessage({ name, email, message }) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
