@@ -11,6 +11,15 @@ export default function Contact() {
   const root = useRef(null);
   const [writing, setWriting] = useState(false);
 
+  // Rotation can move the footer while the dialog keeps the page locked.
+  const closeForm = () => {
+    setWriting(false);
+    const button = root.current.querySelector('.mail button').getBoundingClientRect();
+    if (button.top < 0 || button.bottom > window.innerHeight) {
+      root.current.scrollIntoView({ block: 'end', behavior: 'instant' });
+    }
+  };
+
   useMotion(() => {
     if (view.still) return null;
     const el = root.current, letters = [...el.querySelectorAll('h2 i')], ask = el.querySelector('.ask');
@@ -61,7 +70,7 @@ export default function Contact() {
           </ul>
         </div>
       </footer>
-      <ContactForm open={writing} onClose={() => setWriting(false)} />
+      <ContactForm open={writing} onClose={closeForm} />
     </section>
   );
 }

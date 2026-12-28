@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { hero, person } from '../data/content.js';
 import useMotion from '../motion/useMotion.js';
-import { clamp, raise, stacked, view } from '../motion/engine.js';
+import { clamp, landscapePhone, raise, stacked, view } from '../motion/engine.js';
 import PageLink from './PageLink.jsx';
 
 const RATIO = 818 / 1041; // width to height of the figure itself, without the glow round it
@@ -29,7 +29,9 @@ export default function Hero() {
     const size = {
       measure() {
         const w = el.clientWidth, h = el.clientHeight, pad = parseFloat(getComputedStyle(el).paddingLeft);
-        const tall = stacked.matches ? Math.min(h - say.offsetTop - say.offsetHeight - 20, w * .98 / RATIO) : Math.min(h * .86, w * .5);
+        let tall = Math.min(h * .86, w * .5);
+        if (landscapePhone.matches) tall = Math.min(h - say.offsetTop, w * .43 / RATIO);
+        else if (stacked.matches) tall = Math.max(0, Math.min(h - say.offsetTop - say.offsetHeight - 20, w * .98 / RATIO));
         el.style.setProperty('--fh', `${tall}px`);
         el.style.setProperty('--col', `${(w - tall * RATIO) / 2 - pad - 12}px`);
       },

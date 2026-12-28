@@ -17,7 +17,8 @@ export const easeOut = t => 1 - Math.pow(1 - t, 3);
 export const view = { W: 0, H: 0, down: true, still: matchMedia('(prefers-reduced-motion: reduce)').matches };
 
 /* the same conditions are used in styles.css */
-export const stacked = matchMedia('(max-width:820px), (max-aspect-ratio:1/1)');
+export const landscapePhone = matchMedia('(orientation:landscape) and (max-height:519px)');
+export const stacked = matchMedia('(max-width:820px), (max-aspect-ratio:1/1), (max-height:519px)');
 export const pinned = matchMedia('(min-width:821px) and (min-height:520px) and (prefers-reduced-motion:no-preference)');
 
 const parts = new Set();

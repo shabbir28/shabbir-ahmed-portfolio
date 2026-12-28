@@ -1,7 +1,7 @@
 import { Fragment, useRef, useState } from 'react';
 import { projects } from '../data/content.js';
 import useMotion from '../motion/useMotion.js';
-import { addPlace, clamp, ease, glide, mix, topOf, touching, track, view } from '../motion/engine.js';
+import { addPlace, clamp, ease, glide, landscapePhone, mix, topOf, touching, track, view } from '../motion/engine.js';
 import ProjectPicture from './ProjectPicture.jsx';
 
 const LAST = projects.length - 1;
@@ -56,7 +56,7 @@ export default function Projects() {
         const { W, H, still } = view, { top, run } = place.current;
         if (y < top - H * 1.1 || y > top + run + H) return;
         const pos = still ? Math.round(position(y)) : position(y), drift = still ? pos : raw(y);
-        const small = W <= 820, gap = small ? .74 : .69;
+        const small = W <= 820 || landscapePhone.matches, gap = small ? .74 : .69;
         cards.forEach((c, i) => {
           const d = i - pos, away = Math.abs(d), near = away < 1.6;
           c.style.visibility = near ? 'visible' : 'hidden';
@@ -85,7 +85,7 @@ export default function Projects() {
     // the last project parts to the left and right as it leaves
     const leave = track(() => topOf(el) + el.offsetHeight - pin.offsetHeight, 0, -.95, p => {
       names.style.translate = `${(-p * view.W * .3).toFixed(1)}px 0`;
-      reel.style.translate = view.W > 820 ? `${(p * view.W * .25).toFixed(1)}px 0` : '';
+      reel.style.translate = view.W > 820 && !landscapePhone.matches ? `${(p * view.W * .25).toFixed(1)}px 0` : '';
     });
     return [roll, leave];
   });
