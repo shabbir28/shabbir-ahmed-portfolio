@@ -55,11 +55,23 @@ nav .me{margin-right:auto}
 .line i{display:inline-block;font-style:normal;white-space:pre}
 .say p:not(.line){margin-top:20px;max-width:23.5em;font-size:clamp(16px,1.2vw,20px);line-height:1.5;color:#dcd8ea;text-wrap:balance}
 .right p:not(.line){margin-left:auto}
-.work-cta{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:48px;padding:0 22px;margin-top:clamp(18px,3svh,32px);border-radius:99px;background:var(--ink);color:#150c26;font:600 16px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.02em;transition:opacity .8s,background .25s}
-.work-cta svg{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.work-cta:is(:hover,:focus-visible){background:#d6caff}
+.hero-actions{container-type:inline-size;width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,3svh,32px);transition:opacity .8s}
+.hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 18px;border-radius:99px;white-space:nowrap;font:600 16px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.02em;transition:background .25s,color .25s}
+.work-cta{background:var(--ink);color:#150c26}
+.cv-cta{border:1px solid #d2c3ffad;background:#180c3840;color:var(--ink)}
+.hero-actions svg{flex:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.hero-actions a:is(:hover,:focus-visible){background:#d6caff;color:#150c26}
 .work-cta:is(:hover,:focus-visible) svg{transform:translate(3px,3px)}
-.intro .work-cta{visibility:hidden;opacity:0}
+.cv-cta:is(:hover,:focus-visible) svg{transform:translateY(2px)}
+.intro .hero-actions{visibility:hidden;opacity:0}
+@container(max-width:370px){.hero-actions a{gap:8px;padding-inline:14px;font-size:15px}}
+@container(max-width:322px){
+  .hero-actions a{gap:6px;padding-inline:10px;font-size:14px}
+  .hero-actions svg{width:16px}
+}
+@container(max-width:285px){.work-cta svg{display:none}}
+@container(max-width:260px){.hero-actions a{padding-inline:6px;font-size:13px}}
+@container(max-width:226px){.hero-actions a{width:100%;font-size:15px}}
 #count{position:fixed;right:var(--pad);bottom:24px;z-index:9;font-size:clamp(110px,14vw,200px);line-height:.8;pointer-events:none}
 .intro nav,.intro .say p:not(.line){opacity:0}.intro .line i{transform:translateY(105%)}
 nav,.say p:not(.line){transition:opacity .8s}
@@ -307,7 +319,8 @@ footer .two{columns:2;column-gap:28px}
   .say .line{order:-1}
   .say .right p:not(.line){display:none}
   .say .left p{margin-top:4px;max-width:29em;font-size:clamp(14px,4vw,16px);line-height:1.45;hyphens:none}
-  .work-cta{margin-top:6px;font-size:15px;min-height:44px;padding:0 20px;gap:16px}
+  .hero-actions{justify-content:center;margin-top:6px}
+  .hero-actions a{min-height:44px}
   .left .line{font-size:min(24vw,12svh,190px)}
   .right .line{font-size:min(9.6vw,5.4svh,76px);color:#cdbcff;display:flex;gap:.24em}
 }
@@ -332,7 +345,7 @@ footer .two{columns:2;column-gap:28px}
   .say .left p span{display:none}
   .left .line{font-size:min(12vw,18svh)}
   .right .line{font-size:min(5vw,8.6svh)}
-  .work-cta{margin-top:4px;font-size:14px}
+  .hero-actions{justify-content:flex-start;margin-top:4px}
   .pin{--c:min(34vw,68svh);grid-template-columns:minmax(0,1fr) var(--c);grid-template-rows:1fr;gap:clamp(14px,3vw,32px);padding:10px max(46px,var(--pad)) 10px var(--pad)}
   .reel{grid-area:1/2;height:var(--c);width:var(--c);margin:0}
   .dots{grid-area:1/2;margin-right:-45px}
@@ -371,5 +384,14 @@ footer .two{columns:2;column-gap:28px}
   .field textarea{min-height:64px;height:clamp(74px,24svh,112px)}
   .sheet-actions{margin-top:12px;justify-content:flex-start;gap:16px}
   .sheet .pill{min-height:44px;width:auto}
+}
+/* Make the whole contact section visible on a landscape phone. */
+@media(orientation:landscape) and (max-height:519px) and (min-width:560px){
+  .end{padding-block:14px}
+  .end .ask{font-size:16px;line-height:1.4}
+  .end h2{margin-top:8px;font-size:min(26.2cqi,max(64px,100svh - 228px))}
+  footer{grid-template-columns:1.9fr minmax(72px,.75fr) minmax(184px,1.4fr);gap:12px;padding-top:12px;font-size:clamp(14px,1.95vw,16px)}
+  footer h3{font-size:14px;margin-bottom:4px}
+  footer .two{columns:2;column-gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.hold{display:none}.ribbon{overflow-x:auto}}

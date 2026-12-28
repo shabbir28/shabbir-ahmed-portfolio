@@ -83,12 +83,20 @@ export default function Hero() {
         <div className="left">
           <h1 className="line" aria-label={label(hero.left.lines)}><Lines lines={hero.left.lines} /></h1>
           <p>{hero.left.text}<span> {hero.left.detail}</span>.</p>
-          <PageLink to="work" className="work-cta">
-            {hero.cta}
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 5 19 19M6 19H19V6" />
-            </svg>
-          </PageLink>
+          <div className="hero-actions">
+            <PageLink to="work" className="work-cta">
+              {hero.cta}
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 5 19 19M6 19H19V6" />
+              </svg>
+            </PageLink>
+            <a className="cv-cta" href={`${import.meta.env.BASE_URL}Muhammad-Shabbir-Ahmed-CV.pdf`} download="Muhammad-Shabbir-Ahmed-CV.pdf" type="application/pdf">
+              Download CV
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+              </svg>
+            </a>
+          </div>
         </div>
         <div className="right">
           <p className="line cap" role="img" aria-label={label(hero.right.lines)}><Lines lines={hero.right.lines} from={label(hero.left.lines).length} /></p>
