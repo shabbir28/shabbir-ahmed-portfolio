@@ -2,13 +2,14 @@ import { useRef, useState } from 'react';
 import { contact, person } from '../data/content.js';
 import useMotion from '../motion/useMotion.js';
 import { clamp, easeOut, pageEnd, raise, slide, view } from '../motion/engine.js';
+import ContactForm from './ContactForm.jsx';
 import Heading from './Heading.jsx';
 import PageLink from './PageLink.jsx';
 
 /* The last screen. It waits behind the page, which lifts off it. */
 export default function Contact() {
-  const root = useRef(null), address = useRef(null);
-  const [copyLabel, setCopyLabel] = useState('Copy email');
+  const root = useRef(null);
+  const [writing, setWriting] = useState(false);
 
   useMotion(() => {
     if (view.still) return null;
@@ -16,7 +17,7 @@ export default function Contact() {
     const columns = [...el.querySelector('footer').children];
     let from = 0, last = -1;
     return {
-      measure() { from = pageEnd() - view.H; last = -1; },
+      measure() { from = pageEnd() - Math.max(view.H, el.offsetHeight); last = -1; },
       scroll(y) {
         const q = clamp((y - from) / view.H, 0, 1);
         if (q === last) return;
@@ -30,26 +31,20 @@ export default function Contact() {
     };
   });
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(person.email);
-      setCopyLabel('Email copied');
-    } catch {
-      getSelection().selectAllChildren(address.current);
-      setCopyLabel('Email selected');
-    }
-    setTimeout(() => setCopyLabel('Copy email'), 2200);
-  };
-
   return (
-    <section className="end" id="contact" ref={root}>
+    <section className="end" id="contact" ref={root} tabIndex={-1} aria-label="Get in touch">
       <p className="ask">{contact.question}</p>
       <Heading manual>{contact.title}</Heading>
       <footer>
         <div className="mail">
           <h3>Email</h3>
-          <a className="cap" href={`mailto:${person.email}`} ref={address}>{person.email}</a>
-          <button type="button" onClick={copy}>{copyLabel}</button>
+          <a className="cap" href={`mailto:${person.email}`}>{person.email}</a>
+          <button type="button" className="pill" aria-haspopup="dialog" onClick={() => setWriting(true)}>
+            {contact.button}
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 19 19 5M6 5H19V18" />
+            </svg>
+          </button>
         </div>
         <div>
           <h3>Profiles</h3>
@@ -66,6 +61,7 @@ export default function Contact() {
           </ul>
         </div>
       </footer>
+      <ContactForm open={writing} onClose={() => setWriting(false)} />
     </section>
   );
 }

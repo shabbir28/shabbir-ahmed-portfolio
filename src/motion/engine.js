@@ -68,12 +68,24 @@ export const glide = (y, options) => lenis
   ? lenis.scrollTo(y, { duration: 1.4, easing: t => 1 - Math.pow(1 - t, 4), ...options })
   : window.scrollTo(0, y);
 
+/* Stops the page from scrolling while a dialog is open */
+export function holdPage(held) {
+  const page = document.documentElement;
+  // keeps the room of a visible scrollbar, so that nothing shifts when it goes
+  page.style.scrollbarGutter = held && innerWidth > page.clientWidth ? 'stable' : '';
+  page.classList.toggle('held', held);
+  if (held) lenis?.stop(); else lenis?.start();
+}
+
 export const touching = () => !lenis || lenis.isTouching;
 
 /* Places that links can go to. A section may register its own, otherwise its top edge is used. */
 const places = { top: () => 0, contact: pageEnd };
 export const addPlace = (name, y) => { places[name] = y; };
-export const goTo = name => glide(places[name] ? places[name]() : topOf(document.getElementById(name)));
+export const goTo = name => {
+  if (name === 'contact') document.getElementById(name)?.focus({ preventScroll: true });
+  return glide(places[name] ? places[name]() : topOf(document.getElementById(name)));
+};
 
 export function start(content) {
   lenis = view.still ? null : new Lenis({ lerp: .1, wheelMultiplier: 1, smoothWheel: true });

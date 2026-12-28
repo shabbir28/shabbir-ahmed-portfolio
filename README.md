@@ -12,6 +12,12 @@ Browser khud khul jayega (http://localhost:5173). File save karte hi page badal 
 
 PowerShell agar kahe ke "running scripts is disabled", to `cmd` istemal karein ya `npm.cmd run dev` likhein.
 
+## Contact form
+
+Visitors "Send a message" se seedha Web3Forms ke zariye message bhej sakte hain. Form ka public ID `src/contact.js` mein hai. Inbox Web3Forms ke "Portfolio Contact" form mein configure hota hai. Apni copy deploy karte waqt pehle apna form ID aur `src/data/content.js` mein email address set karein.
+
+`node --test` se validation aur submission ke offline tests chalte hain. Koi email nahi bheji jati.
+
 ## Internet par lagane ke liye
 
 `npm run build` se `dist` folder banta hai. Wahi folder hosting par upload karein. Dekhne ke liye `npm run preview`.

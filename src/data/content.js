@@ -142,4 +142,9 @@ export const skills = [
   { area: 'Integrations', items: ['Stripe', 'Elasticsearch', 'Third-party APIs'] },
 ];
 
-export const contact = { question: 'Have a project in mind?', title: 'Get in touch' };
+export const contact = {
+  question: 'Have a project in mind?',
+  title: 'Get in touch',
+  button: 'Send a message',
+  formText: 'Tell me what you have in mind. I’ll reply by email.',
+};
